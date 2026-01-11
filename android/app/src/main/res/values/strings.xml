@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Balance AI</string>
+    <string name="title_activity_main">Balance AI</string>
+    <string name="package_name">com.balanceai.app</string>
+    <string name="custom_url_scheme">com.balanceai.app</string>
+</resources>
