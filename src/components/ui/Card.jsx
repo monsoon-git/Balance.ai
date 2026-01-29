@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const Card = ({ children, className = '', delay = 0 }) => {
     return (
-        <motion.div
+        <Motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: delay, ease: "easeOut" }}
@@ -14,7 +14,7 @@ const Card = ({ children, className = '', delay = 0 }) => {
             }}
         >
             {children}
-        </motion.div>
+        </Motion.div>
     );
 };
 

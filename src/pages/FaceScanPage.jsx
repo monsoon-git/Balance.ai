@@ -18,6 +18,7 @@ const FaceScanPage = () => {
     const [analyzing, setAnalyzing] = useState(false);
     const [result, setResult] = useState(null);
     const [error, setError] = useState(null);
+    const [modelsLoaded, setModelsLoaded] = useState(false);
 
     // Load Face Detection Models
     useEffect(() => {
@@ -25,6 +26,7 @@ const FaceScanPage = () => {
             const MODEL_URL = 'https://justadudewhohacks.github.io/face-api.js/models';
             try {
                 await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
+                setModelsLoaded(true);
                 console.log("Face detection models loaded");
             } catch (err) {
                 console.error("Failed to load face models", err);
@@ -228,8 +230,8 @@ const FaceScanPage = () => {
                             <Button variant="secondary" onClick={startCamera} style={{ flex: 1 }}>
                                 <X size={20} style={{ marginRight: '8px' }} /> Retake
                             </Button>
-                            <Button onClick={analyzeImage} style={{ flex: 1 }}>
-                                <Check size={20} style={{ marginRight: '8px' }} /> Analyze
+                            <Button onClick={analyzeImage} disabled={!modelsLoaded} style={{ flex: 1 }}>
+                                <Check size={20} style={{ marginRight: '8px' }} /> {modelsLoaded ? 'Analyze' : 'Loading...'}
                             </Button>
                         </>
                     )}

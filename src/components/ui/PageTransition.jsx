@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const PageTransition = ({ children }) => {
     return (
-        <motion.div
+        <Motion.div
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 10 }}
@@ -10,7 +10,7 @@ const PageTransition = ({ children }) => {
             style={{ width: '100%', height: '100%' }}
         >
             {children}
-        </motion.div>
+        </Motion.div>
     );
 };
 

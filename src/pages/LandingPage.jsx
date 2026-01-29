@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import PageTransition from '../components/ui/PageTransition';
@@ -13,7 +13,7 @@ const LandingPage = () => {
 
                 {/* Hero Section */}
                 <section style={{ textAlign: 'center', padding: '40px 0 60px' }}>
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
@@ -56,7 +56,7 @@ const LandingPage = () => {
                                 Explore Features
                             </Button>
                         </div>
-                    </motion.div>
+                    </Motion.div>
                 </section>
 
                 {/* Features Grid */}

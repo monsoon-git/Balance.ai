@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const Button = ({ children, onClick, variant = 'primary', className = '', ...props }) => {
     // Note: Using inline styles for quick integration with CSS variables if not using Tailwind. 
@@ -33,7 +33,7 @@ const Button = ({ children, onClick, variant = 'primary', className = '', ...pro
     };
 
     return (
-        <motion.button
+        <Motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.95 }}
             style={{
@@ -52,7 +52,7 @@ const Button = ({ children, onClick, variant = 'primary', className = '', ...pro
             {...props}
         >
             {children}
-        </motion.button>
+        </Motion.button>
     );
 };
 

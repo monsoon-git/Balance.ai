@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../context/UserContext';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import PageTransition from '../components/ui/PageTransition';
@@ -144,7 +144,7 @@ const QuizPage = () => {
 
                 {/* Progress Bar */}
                 <div style={{ height: '6px', background: 'var(--bg-card)', borderRadius: '10px', marginBottom: '40px', overflow: 'hidden' }}>
-                    <motion.div
+                    <Motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${progress}%` }}
                         transition={{ duration: 0.5 }}
@@ -158,7 +158,7 @@ const QuizPage = () => {
 
                 <div style={{ display: 'grid', gap: '16px' }}>
                     {questions[currentStep].options.map((option, idx) => (
-                        <motion.button
+                        <Motion.button
                             key={idx}
                             whileHover={{ scale: 1.02, backgroundColor: 'var(--bg-card-hover)' }}
                             whileTap={{ scale: 0.98 }}
@@ -182,7 +182,7 @@ const QuizPage = () => {
                                 border: '2px solid var(--text-muted)',
                                 opacity: 0.5
                             }} />
-                        </motion.button>
+                        </Motion.button>
                     ))}
                 </div>
 
