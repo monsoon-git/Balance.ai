@@ -20,6 +20,7 @@ const ShortsPage = () => {
 
     // Observer ref to track which video is in view
     const observer = useRef(null);
+    const containerNode = useRef(null);
 
     // Fetch Videos based on Category
     useEffect(() => {
@@ -51,7 +52,7 @@ const ShortsPage = () => {
                 setVideos(filtered);
             } catch (err) {
                 console.warn("YouTube API failed, using mock data", err);
-                setVideos(generateMockVideos(activeCategory));
+                setVideos(generateMockVideos());
             }
         };
         fetchShorts();
@@ -59,6 +60,11 @@ const ShortsPage = () => {
 
     // Intersection Observer for Auto-Play
     const containerRef = useCallback(node => {
+        containerNode.current = node;
+    }, []);
+
+    useEffect(() => {
+        const node = containerNode.current;
         if (!node) return;
 
         if (observer.current) observer.current.disconnect();
@@ -79,7 +85,11 @@ const ShortsPage = () => {
 
         const updatedElements = node.querySelectorAll('.video-snap-item');
         updatedElements.forEach(el => observer.current.observe(el));
-    }, [videos]); // Re-attach when videos change
+
+        return () => {
+            if (observer.current) observer.current.disconnect();
+        };
+    }, [videos]);
 
     return (
         <PageTransition>
@@ -232,7 +242,7 @@ const ShortsPage = () => {
 };
 
 // Quick Mock Generator
-const generateMockVideos = (category) => {
+const generateMockVideos = () => {
     const common = [
         { id: { videoId: '02E146z_J04' }, snippet: { title: "5 Min Bedtime Yoga", channelTitle: "Yoga With Adriene", thumbnails: { high: { url: "https://i.ytimg.com/vi/02E146z_J04/hqdefault.jpg" } } } },
         { id: { videoId: 'MIr3RsU_z_Q' }, snippet: { title: "Focus Meditation", channelTitle: "Headspace", thumbnails: { high: { url: "https://i.ytimg.com/vi/MIr3RsU_z_Q/hqdefault.jpg" } } } },

@@ -5,12 +5,10 @@ import Button from '../components/ui/Button';
 import Card from '../components/ui/Card';
 import PageTransition from '../components/ui/PageTransition';
 import { useAuth } from '../context/AuthContext';
-import { useUser } from '../context/UserContext';
 
 const AuthPage = () => {
     const navigate = useNavigate();
     const { login, register, loginWithOtp, verifyOtp } = useAuth();
-    const { updateUser } = useUser();
 
     const [isLogin, setIsLogin] = useState(true);
     const [useOtp, setUseOtp] = useState(false);

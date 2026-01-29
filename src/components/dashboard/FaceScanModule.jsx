@@ -6,13 +6,11 @@ const FaceScanModule = () => {
     const videoRef = useRef(null);
     const [scanning, setScanning] = useState(false);
     const [result, setResult] = useState(null);
-    const [stream, setStream] = useState(null);
 
     const startScan = async () => {
         try {
             setScanning(true);
             const mediaStream = await navigator.mediaDevices.getUserMedia({ video: true });
-            setStream(mediaStream);
             if (videoRef.current) {
                 videoRef.current.srcObject = mediaStream;
             }
@@ -47,7 +45,6 @@ const FaceScanModule = () => {
     const stopScan = (activeStream) => {
         if (activeStream) {
             activeStream.getTracks().forEach(track => track.stop());
-            setStream(null);
         }
     };
 

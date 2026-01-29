@@ -18,7 +18,6 @@ const FaceScanPage = () => {
     const [analyzing, setAnalyzing] = useState(false);
     const [result, setResult] = useState(null);
     const [error, setError] = useState(null);
-    const [modelsLoaded, setModelsLoaded] = useState(false);
 
     // Load Face Detection Models
     useEffect(() => {
@@ -26,7 +25,6 @@ const FaceScanPage = () => {
             const MODEL_URL = 'https://justadudewhohacks.github.io/face-api.js/models';
             try {
                 await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
-                setModelsLoaded(true);
                 console.log("Face detection models loaded");
             } catch (err) {
                 console.error("Failed to load face models", err);

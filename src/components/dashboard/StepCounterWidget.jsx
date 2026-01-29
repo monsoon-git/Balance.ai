@@ -2,9 +2,29 @@ import { useState, useEffect } from 'react';
 import { Footprints, Flame, Target } from 'lucide-react';
 
 const StepCounterWidget = () => {
-    const [steps, setSteps] = useState(0);
-    const [isTracking, setIsTracking] = useState(false);
-    const [permissionGranted, setPermissionGranted] = useState(false);
+    const [steps, setSteps] = useState(() => {
+        const savedData = localStorage.getItem('stepCounterData');
+        if (savedData) {
+            const data = JSON.parse(savedData);
+            const today = new Date().toDateString();
+            if (data.date === today) {
+                return data.steps;
+            }
+        }
+        return 0;
+    });
+
+    const [isTracking, setIsTracking] = useState(() => {
+        const savedData = localStorage.getItem('stepCounterData');
+        if (savedData) {
+            const data = JSON.parse(savedData);
+            const today = new Date().toDateString();
+            if (data.date === today) {
+                return data.isTracking;
+            }
+        }
+        return false;
+    });
 
     const STEP_GOAL = 10000;
     const CALORIES_PER_STEP = 0.04; // Average calories burned per step
@@ -20,12 +40,10 @@ const StepCounterWidget = () => {
                     return;
                 }
             }
-            setPermissionGranted(true);
             setIsTracking(true);
         } catch (err) {
             console.error("Motion permission error:", err);
             // Fall back to simulation mode
-            setPermissionGranted(true);
             setIsTracking(true);
         }
     };
@@ -77,18 +95,6 @@ const StepCounterWidget = () => {
         };
     }, [isTracking]);
 
-    // Load saved steps from localStorage on mount
-    useEffect(() => {
-        const savedData = localStorage.getItem('stepCounterData');
-        if (savedData) {
-            const data = JSON.parse(savedData);
-            const today = new Date().toDateString();
-            if (data.date === today) {
-                setSteps(data.steps);
-                setIsTracking(data.isTracking);
-            }
-        }
-    }, []);
 
     // Save steps to localStorage
     useEffect(() => {

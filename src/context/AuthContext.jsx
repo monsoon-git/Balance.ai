@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+/* eslint-disable react-refresh/only-export-components */
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { supabase } from '../services/supabase';
 
 const AuthContext = createContext();
@@ -26,16 +27,16 @@ export const AuthProvider = ({ children }) => {
         return () => subscription.unsubscribe();
     }, []);
 
-    const login = async (email, password) => {
+    const login = useCallback(async (email, password) => {
         const { data, error } = await supabase.auth.signInWithPassword({
             email,
             password,
         });
         if (error) throw error;
         return data.user;
-    };
+    }, []);
 
-    const loginWithOtp = async (email) => {
+    const loginWithOtp = useCallback(async (email) => {
         const { error } = await supabase.auth.signInWithOtp({
             email,
             options: {
@@ -48,9 +49,9 @@ export const AuthProvider = ({ children }) => {
             // A 500 error here usually means the Dashboard SMTP settings are incorrect.
             throw error;
         }
-    };
+    }, []);
 
-    const verifyOtp = async (email, token) => {
+    const verifyOtp = useCallback(async (email, token) => {
         const types = ['magiclink', 'email', 'signup'];
         let lastError = null;
 
@@ -60,9 +61,9 @@ export const AuthProvider = ({ children }) => {
             lastError = error;
         }
         throw lastError;
-    };
+    }, []);
 
-    const sendPasswordResetEmail = async (email) => {
+    const sendPasswordResetEmail = useCallback(async (email) => {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
             redirectTo: `${window.location.origin}/reset-password`,
         });
@@ -73,14 +74,14 @@ export const AuthProvider = ({ children }) => {
             }
             throw error;
         }
-    };
+    }, []);
 
-    const updatePassword = async (newPassword) => {
+    const updatePassword = useCallback(async (newPassword) => {
         const { error } = await supabase.auth.updateUser({ password: newPassword });
         if (error) throw error;
-    };
+    }, []);
 
-    const register = async (email, password, name) => {
+    const register = useCallback(async (email, password, name) => {
         const { data, error } = await supabase.auth.signUp({
             email,
             password,
@@ -92,12 +93,12 @@ export const AuthProvider = ({ children }) => {
         });
         if (error) throw error;
         return data.user;
-    };
+    }, []);
 
-    const logout = async () => {
+    const logout = useCallback(async () => {
         await supabase.auth.signOut();
         setUser(null);
-    };
+    }, []);
 
     return (
         <AuthContext.Provider value={{

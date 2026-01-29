@@ -256,7 +256,7 @@ const FoodScanPage = () => {
 
                     {/* Results */}
                     {result && (
-                        <motionWrapper>
+                        <MotionWrapper>
                             <Card>
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '24px' }}>
                                     <div>
@@ -287,7 +287,7 @@ const FoodScanPage = () => {
                                     Scan Another Meal
                                 </Button>
                             </Card>
-                        </motionWrapper>
+                        </MotionWrapper>
                     )}
 
                     {/* Error Display */}
@@ -325,7 +325,7 @@ const NutrientItem = ({ label, value, color }) => (
 );
 
 // Wrapper for animation ease
-const motionWrapper = ({ children }) => {
+const MotionWrapper = ({ children }) => {
     // Basic wrapper if we don't want to import heavy motion here, but Card has implicit styles. 
     // Actually let's just use a div, Card handles static style.
     return <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">{children}</div>;

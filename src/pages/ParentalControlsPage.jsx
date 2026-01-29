@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, Shield, Lock, Eye, EyeOff, AlertTriangle, Check, Baby } from 'lucide-react';
 import PageTransition from '../components/ui/PageTransition';
@@ -6,15 +6,18 @@ import Button from '../components/ui/Button';
 
 const ParentalControlsPage = () => {
     const navigate = useNavigate();
-    const [settings, setSettings] = useState({
-        enabled: false,
-        pin: '',
-        blockAdultContent: true,
-        blockViolentContent: true,
-        blockBloodGore: true,
-        blockHarmfulContent: true,
-        safeSearch: true,
-        ageRestriction: 13
+    const [settings, setSettings] = useState(() => {
+        const savedSettings = localStorage.getItem('parentalControls');
+        return savedSettings ? JSON.parse(savedSettings) : {
+            enabled: false,
+            pin: '',
+            blockAdultContent: true,
+            blockViolentContent: true,
+            blockBloodGore: true,
+            blockHarmfulContent: true,
+            safeSearch: true,
+            ageRestriction: 13
+        };
     });
     const [showPin, setShowPin] = useState(false);
     const [newPin, setNewPin] = useState('');
@@ -22,13 +25,6 @@ const ParentalControlsPage = () => {
     const [pinError, setPinError] = useState('');
     const [saved, setSaved] = useState(false);
 
-    // Load settings from localStorage
-    useEffect(() => {
-        const savedSettings = localStorage.getItem('parentalControls');
-        if (savedSettings) {
-            setSettings(JSON.parse(savedSettings));
-        }
-    }, []);
 
     const handleToggle = (key) => {
         setSettings(prev => ({ ...prev, [key]: !prev[key] }));

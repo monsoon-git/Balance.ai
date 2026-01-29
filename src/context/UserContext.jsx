@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+/* eslint-disable react-refresh/only-export-components */
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useAuth } from './AuthContext';
 import { db } from '../services/database';
 
@@ -90,7 +91,7 @@ export const UserProvider = ({ children }) => {
         }
     }, [user, authLoading]);
 
-    const updateUser = async (data) => {
+    const updateUser = useCallback(async (data) => {
         setUserProfile(prev => ({ ...prev, ...data }));
         if (user) {
             try {
@@ -99,13 +100,13 @@ export const UserProvider = ({ children }) => {
                 console.error("Error updating profile in DB:", err);
             }
         }
-    };
+    }, [user]);
 
-    const updateQuiz = (data) => {
+    const updateQuiz = useCallback((data) => {
         setQuizResults(prev => ({ ...prev, ...data }));
-    };
+    }, []);
 
-    const calculateWellness = async () => {
+    const calculateWellness = useCallback(async () => {
         const mentalScore = (quizResults.stressLevel || 5) * 10;
         let screenScore = 50;
         if (quizResults.screenTimeRisk === 'Low') screenScore = 100;
@@ -140,7 +141,7 @@ export const UserProvider = ({ children }) => {
         }
 
         return final;
-    };
+    }, [quizResults, user, userProfile.activityLevel]);
 
     return (
         <UserContext.Provider value={{

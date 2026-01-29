@@ -14,9 +14,19 @@ const AnalysisPage = () => {
     const [aiPlan, setAiPlan] = useState(null);
 
     useEffect(() => {
+        // If we already have a plan in the context, use it instead of regenerating
+        if (userProfile.aiPlan && !aiPlan) {
+            setAiPlan(userProfile.aiPlan);
+            setLoading(false);
+            return;
+        }
+
+        // If we are already loading or have a plan, don't run again
+        if (!loading || aiPlan) return;
+
         const generatePlan = async () => {
             // Calculate numeric score first
-            const score = await calculateWellness();
+            await calculateWellness();
 
             try {
                 // Call Grok API for personalized plan
@@ -76,7 +86,7 @@ const AnalysisPage = () => {
         };
 
         generatePlan();
-    }, []);
+    }, [calculateWellness, quizResults, updateUser, userProfile, aiPlan, loading]);
 
     if (loading) {
         return (

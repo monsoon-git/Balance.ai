@@ -32,7 +32,7 @@ const HistoryPage = () => {
                     // 1. Fetch real wellness wellness scores
                     const history = await db.getWellnessHistory(user.id);
                     const days = ['Sun', 'Sat', 'Fri', 'Thu', 'Wed', 'Tue', 'Mon'].reverse();
-                    const weekData = days.map((d, i) => {
+                    const weekData = days.map((d) => {
                         const record = history.find(h => {
                             const date = new Date(h.created_at).getDay();
                             const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
