@@ -1,18 +1,18 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Camera, RefreshCw, AlertTriangle } from 'lucide-react';
 import Button from '../ui/Button';
 
 const FaceScanModule = () => {
     const videoRef = useRef(null);
+    const activeStreamRef = useRef(null);
     const [scanning, setScanning] = useState(false);
     const [result, setResult] = useState(null);
-    const [stream, setStream] = useState(null);
 
     const startScan = async () => {
         try {
             setScanning(true);
             const mediaStream = await navigator.mediaDevices.getUserMedia({ video: true });
-            setStream(mediaStream);
+            activeStreamRef.current = mediaStream;
             if (videoRef.current) {
                 videoRef.current.srcObject = mediaStream;
             }
@@ -47,9 +47,20 @@ const FaceScanModule = () => {
     const stopScan = (activeStream) => {
         if (activeStream) {
             activeStream.getTracks().forEach(track => track.stop());
-            setStream(null);
+            if (activeStream === activeStreamRef.current) {
+                activeStreamRef.current = null;
+            }
         }
     };
+
+    // Cleanup on unmount
+    useEffect(() => {
+        return () => {
+            if (activeStreamRef.current) {
+                activeStreamRef.current.getTracks().forEach(track => track.stop());
+            }
+        };
+    }, []);
 
     return (
         <div style={{

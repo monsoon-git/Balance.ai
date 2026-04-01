@@ -1,6 +1,6 @@
 import { Link, useLocation, Outlet } from 'react-router-dom';
 import { Home, Activity, MessageSquare, User, Menu, BrainCircuit } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const Layout = () => {
     const location = useLocation();
@@ -54,7 +54,7 @@ const Layout = () => {
 
             {/* Mobile Bottom Navigation (App Only) */}
             {!isLanding && (
-                <motion.div
+                <Motion.div
                     initial={{ y: 100 }}
                     animate={{ y: 0 }}
                     style={{
@@ -75,7 +75,7 @@ const Layout = () => {
                     <NavItem to="/quiz" icon={<Activity />} label="Check-in" active={location.pathname === '/quiz'} />
                     <NavItem to="/chat" icon={<MessageSquare />} label="Chat" active={location.pathname === '/chat'} />
                     <NavItem to="/profile" icon={<User />} label="Profile" active={location.pathname === '/profile'} />
-                </motion.div>
+                </Motion.div>
             )}
         </div>
     );

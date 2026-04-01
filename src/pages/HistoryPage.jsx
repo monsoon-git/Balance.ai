@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { ChevronLeft, TrendingUp, Calendar, Activity, Footprints, Camera, ScanFace, Utensils } from 'lucide-react';
 import PageTransition from '../components/ui/PageTransition';
 import { useUser } from '../context/UserContext';
@@ -32,7 +32,7 @@ const HistoryPage = () => {
                     // 1. Fetch real wellness wellness scores
                     const history = await db.getWellnessHistory(user.id);
                     const days = ['Sun', 'Sat', 'Fri', 'Thu', 'Wed', 'Tue', 'Mon'].reverse();
-                    const weekData = days.map((d, i) => {
+                    const weekData = days.map((d) => {
                         const record = history.find(h => {
                             const date = new Date(h.created_at).getDay();
                             const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -117,7 +117,7 @@ const HistoryPage = () => {
                         )}
                         {chartData.map((d, index) => (
                             <div key={index} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', flex: 1 }}>
-                                <motion.div
+                                <Motion.div
                                     initial={{ height: 0 }}
                                     animate={{ height: `${(d.score / maxScore) * 150}px` }}
                                     transition={{ duration: 0.8, delay: index * 0.1 }}
@@ -133,7 +133,7 @@ const HistoryPage = () => {
                                             {d.score}
                                         </div>
                                     )}
-                                </motion.div>
+                                </Motion.div>
                                 <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{d.day}</span>
                             </div>
                         ))}

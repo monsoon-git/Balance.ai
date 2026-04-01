@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { useUser } from '../../context/UserContext';
 
 const ScoreWidget = () => {
@@ -39,7 +39,7 @@ const ScoreWidget = () => {
                         stroke="rgba(255,255,255,0.1)"
                         strokeWidth="8"
                     />
-                    <motion.circle
+                    <Motion.circle
                         cx="50" cy="50" r="40"
                         fill="transparent"
                         stroke="var(--success)"

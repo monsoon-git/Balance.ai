@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Send, User, Bot, Sparkles } from 'lucide-react'; // Sparkles for Grok :)
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { useUser } from '../context/UserContext';
 import PageTransition from '../components/ui/PageTransition';
 import { KEYS, SYSTEM_PROMPT } from '../services/api';
@@ -104,7 +104,7 @@ const ChatPage = () => {
                 {/* Messages */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     {messages.map((msg) => (
-                        <motion.div
+                        <Motion.div
                             key={msg.id}
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -131,11 +131,11 @@ const ChatPage = () => {
                             }}>
                                 {msg.text}
                             </div>
-                        </motion.div>
+                        </Motion.div>
                     ))}
 
                     {isTyping && (
-                        <motion.div
+                        <Motion.div
                             initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                             style={{ display: 'flex', gap: '12px', alignItems: 'center' }}
                         >
@@ -143,7 +143,7 @@ const ChatPage = () => {
                                 <Sparkles size={16} color="#000" />
                             </div>
                             <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Grok is typing...</div>
-                        </motion.div>
+                        </Motion.div>
                     )}
                     <div ref={messagesEndRef} />
                 </div>

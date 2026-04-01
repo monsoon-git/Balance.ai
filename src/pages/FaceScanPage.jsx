@@ -230,8 +230,8 @@ const FaceScanPage = () => {
                             <Button variant="secondary" onClick={startCamera} style={{ flex: 1 }}>
                                 <X size={20} style={{ marginRight: '8px' }} /> Retake
                             </Button>
-                            <Button onClick={analyzeImage} style={{ flex: 1 }}>
-                                <Check size={20} style={{ marginRight: '8px' }} /> Analyze
+                            <Button onClick={analyzeImage} disabled={!modelsLoaded} style={{ flex: 1 }}>
+                                <Check size={20} style={{ marginRight: '8px' }} /> {modelsLoaded ? 'Analyze' : 'Loading...'}
                             </Button>
                         </>
                     )}
